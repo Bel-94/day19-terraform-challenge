@@ -37,7 +37,7 @@ day_19/
 - No formal approval process for infrastructure changes
 - ~30% of apply runs produced unexpected behaviour during the challenge
 - Significant drift between documentation and actual AWS state orphaned resources from earlier days with no code managing them
-- Credentials stored in environment variables and `~/.aws/credentials` — no hardcoded secrets, but state file contains plaintext sensitive values
+- Credentials stored in environment variables and `~/.aws/credentials` no hardcoded secrets, but state file contains plaintext sensitive values
 - Infrastructure changes have no version control history
 
 ### Four-Phase Adoption Plan
@@ -93,7 +93,7 @@ key:    day19/import-exercise/terraform.tfstate
 region: us-east-1
 ```
 
-State locking uses the native S3 locking introduced in Terraform 1.6 (`use_lockfile = true`) — no DynamoDB table required.
+State locking uses the native S3 locking introduced in Terraform 1.6 (`use_lockfile = true`); no DynamoDB table required.
 
 ---
 
@@ -177,13 +177,13 @@ aws_s3_bucket_versioning.state_bucket_versioning
 
 ## Key Concepts
 
-**Why "No changes" is the goal** — after importing, `terraform plan` showing no changes means the resource block you wrote exactly matches what exists in AWS. The config and reality are in sync. Any diff means drift exists and Terraform will attempt to correct it on the next apply.
+**Why "No changes" is the goal** after importing, `terraform plan` showing no changes means the resource block you wrote exactly matches what exists in AWS. The config and reality are in sync. Any diff means drift exists and Terraform will attempt to correct it on the next apply.
 
-**Import vs Apply** — `terraform import` is for resources that already exist. If a resource does not exist in AWS yet (like a missing public access block configuration), `terraform apply` is the correct path — it creates the resource and adds it to state in one step.
+**Import vs Apply** — `terraform import` is for resources that already exist. If a resource does not exist in AWS yet (like a missing public access block configuration), `terraform apply` is the correct path, it creates the resource and adds it to state in one step.
 
 **Drift is normal during import** — if `terraform plan` shows changes after importing, that is not a failure. It means the actual resource configuration differs from what you wrote. Either update the resource block to match reality, or apply to make reality match the config. For security settings like versioning and encryption, applying to enforce the correct config is the right call.
 
-**S3 bucket sub-resources** — AWS treats S3 bucket properties (versioning, encryption, public access block) as separate API resources. Terraform models them the same way — each requires its own resource block and its own import command.
+**S3 bucket sub-resources** — AWS treats S3 bucket properties (versioning, encryption, public access block) as separate API resources. Terraform models them the same way each requires its own resource block and its own import command.
 
 ---
 
