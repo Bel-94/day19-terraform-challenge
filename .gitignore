@@ -1,0 +1,19 @@
+# Terraform directories and provider binaries
+.terraform/
+
+# State files — may contain plaintext sensitive values
+*.tfstate
+*.tfstate.backup
+
+# Lock info created during applies
+.terraform.tfstate.lock.info
+
+# Variable files — may contain secrets
+*.tfvars
+*.tfvars.json
+
+# Saved plan files — can contain sensitive data
+*.tfplan
+
+# macOS
+.DS_Store
